@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — HUichan{% endblock %}
+
+{% block content %}
+    <h1>Добро пожаловать на HUichan</h1>
+
+    {% if is_mod %}
+        <div class="post-form">
+            <h3>Создать новую доску</h3>
+            <form action="/mod/create_board" method="post">
+                <div><input type="text" name="slug" placeholder="Адрес (например: music)" maxlength="32" required></div>
+                <div><input type="text" name="name" placeholder="Название (например: Музыка)" maxlength="255" required></div>
+                <div><label><input type="checkbox" name="opened" value="true" checked> Открыть сразу</label></div>
+                <div><button type="submit">Создать доску</button></div>
+            </form>
+        </div>
+    {% endif %}
+
+    <div class="boards-box">
+        <h3>Доступные разделы</h3>
+        <ul>
+            {% for b in manage_boards %}
+                {% if b.slug %}
+                    <li class="board-row">
+                        <div class="board-center">
+                            <a href="/{{ b.slug }}/"><strong>/{{ b.slug }}/</strong> — {{ b.name }}</a>
+                            {% if not b.opened %}<span style="color: #AF0A0F; font-size: 12px;">[Закрыта]</span>{% endif %}
+                        </div>
+
+                        {% if is_mod %}
+                            <div class="board-actions">
+                                <form action="/mod/toggle_board/{{ b.id }}" method="post" style="display: inline;">
+                                    <button type="submit">{{ "Закрыть" if b.opened else "Открыть" }}</button>
+                                </form>
+                                <form action="/mod/delete_board/{{ b.id }}" method="post" style="display: inline; margin-left: 4px;">
+                                    <button type="submit" style="color: #AF0A0F;">[×]</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endif %}
+            {% else %}
+                <li>Открытых досок пока нет.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

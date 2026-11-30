@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Активные баны — HUichan{% endblock %}
+
+{% block content %}
+    <h1>Активные баны</h1>
+
+    {% if bans %}
+        <table border="1" cellpadding="6" cellspacing="0" style="margin: auto; background: #D6DAF0; border-color: #B7C5D9;">
+            <tr>
+                <th>ID</th>
+                <th>Доска</th>
+                <th>IP-хеш</th>
+                <th>Причина</th>
+                <th>Истекает</th>
+                <th>Действие</th>
+            </tr>
+            {% for ban in bans %}
+                <tr>
+                    <td>{{ ban.id }}</td>
+                    <td>{{ "/" + ban.board.slug + "/" if ban.board else "Глобальный" }}</td>
+                    <td><code>{{ ban.ip_hash[:12] }}...</code></td>
+                    <td>{{ ban.reason }}</td>
+                    <td>{{ ban.expires_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                    <td>
+                        <form action="/mod/unban/{{ ban.id }}" method="post">
+                            <button type="submit">[Разбанить]</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p style="text-align: center;">Активных банов сейчас нет.</p>
+    {% endif %}
+{% endblock %}

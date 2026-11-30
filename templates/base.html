@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}HUichan{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v=9">
+</head>
+<body>
+    <header>
+        <nav class="top-nav">
+            <div class="nav-left">
+                {% if request.url.path != "/" %}
+                     <a href="/">На главную</a> 
+                {% endif %}
+            </div>
+
+            <div class="nav-center">
+                {% for b in all_boards %}
+                    {% if b.slug %}
+                        <a href="/{{ b.slug }}/" title="{{ b.name }}">/{{ b.slug }}/</a>{% if not loop.last %} | {% endif %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="nav-right">
+                {% if is_mod %}
+                    <b style="color: #AF0A0F;">Режим модератора</b>
+                    <a href="/mod/bans">Список банов</a> |
+                    <a href="/mod/logout">Выйти</a>
+                {% else %}
+                    <a href="/mod/login">Мод</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>HUichan</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}/{{ board.slug }}/ — {{ thread.name }}{% endblock %}
+
+{% block content %}
+    <h1>
+        {% if thread.pinned %}📌{% endif %}
+        {% if thread.archived %}🔒{% endif %}
+        /{{ board.slug }}/ — {{ thread.name }}
+    </h1>
+
+    {% if is_mod %}
+        <div style="text-align: center; margin-bottom: 15px;">
+            <form action="/mod/toggle_pin/{{ thread.id }}" method="post" style="display: inline;">
+                <button type="submit">{{ "[Открепить тред]" if thread.pinned else "[Закрепить тред]" }}</button>
+            </form>
+            <form action="/mod/toggle_archive/{{ thread.id }}" method="post" style="display: inline;">
+                <button type="submit">{{ "[Открыть тред]" if thread.archived else "[Закрыть в архив]" }}</button>
+            </form>
+        </div>
+    {% endif %}
+
+    {% if not thread.archived %}
+        <details class="post-form quick-reply" open>
+            <summary>Ответить в тред</summary>
+            <form action="/{{ board.slug }}/thread/{{ thread.id }}/reply" method="post" enctype="multipart/form-data">
+                <div>
+                    <input type="text" name="name" placeholder="Имя (Аноним) или Имя#пароль" maxlength="128">
+                    <input type="text" name="head" placeholder="Тема" maxlength="255">
+                </div>
+                <div>
+                    <label><input type="checkbox" name="is_sage" value="true"> Сажа (не поднимать тред)</label>
+                </div>
+                <div><textarea name="text" rows="5" cols="40" placeholder="Текст... Поддерживается Markdown и [file:1]" required></textarea></div>
+                <div><input type="file" name="files" multiple></div>
+                <div><button type="submit">Ответить</button></div>
+            </form>
+        </details>
+    {% else %}
+        <p style="text-align: center;"><em>Тред закрыт и перенесен в архив. Отвечать больше нельзя.</em></p>
+    {% endif %}
+
+    {% for post in thread.posts %}
+        {% set html_text, leftover_atts = render_post(post) %}
+        <div class="post" id="post-{{ post.id }}">
+            <div class="post-header">
+                {% if post.head %}<strong>{{ post.head }}</strong>{% endif %}
+                <b>{{ post.name }}</b>
+                {% if post.is_op %}<span style="color: green;">[ОП]</span>{% endif %}
+                {% if post.tripcode %}<span>{{ post.tripcode }}</span>{% endif %}
+                <span>{{ post.create_time.strftime('%d.%m.%Y, %H:%M') }}</span>
+                <span style="color: #880000;">№{{ post.id }}</span>
+                {% if post.is_sage %}<span style="color: brown;">[SAGE]</span>{% endif %}
+
+                {% if is_mod %}
+                    <form action="/mod/delete_post/{{ post.id }}" method="post" style="display: inline; margin-left: 10px;">
+                        <button type="submit">[Удалить]</button>
+                    </form>
+                    <form action="/mod/ban/{{ post.id }}" method="post" style="display: inline; margin-left: 5px;">
+                        <input type="text" name="reason" placeholder="Причина" required style="width: 110px;">
+                        <input type="number" name="hours" value="24" style="width: 45px;"> ч.
+                        <label><input type="checkbox" name="is_global" value="true"> Глоб.</label>
+                        <button type="submit">[Бан]</button>
+                    </form>
+                {% endif %}
+            </div>
+
+            <div class="post-body">
+                {% if leftover_atts %}
+                    <div class="post-attachments-right">
+                        {% for att in leftover_atts %}
+                            <div class="att-box">{{ render_att(att) | safe }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="post-text">{{ html_text }}</div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <hr>
+    {% endfor %}
+{% endblock %}

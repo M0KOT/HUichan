@@ -1,0 +1,133 @@
+body {
+    background-color: #A1A1A1;
+    color: #515151;
+	font-family: "segoe ui", verdana, sans-serif;
+    text-align: center;
+	
+}
+
+body a {
+    text-decoration: none;
+    color: #716171;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;  
+  margin: 0;        
+}
+  
+hr {
+	border-color: #515151;
+}
+
+input, textarea {
+    border-radius: 12px;
+}
+
+.post-form.quick-reply {
+    background-color: #A1A1A1;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 340px;
+    margin: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Кнопка-заголовок для сворачивания */
+.post-form.quick-reply summary {
+    cursor: pointer;
+    color: #880000;
+    user-select: none;
+}
+
+.post-form.quick-reply form {
+    margin-top: 10px;
+}
+
+/* Когда окно свернуто — прижимаем его вплотную к низу экрана */
+.post-form.quick-reply:not([open]) {
+    bottom: 0;
+    right: 20px;
+    width: auto;
+    padding: 8px 16px;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+}
+
+.post-form.quick-reply textarea {
+    height: 80px;
+    resize: vertical;
+}
+input {
+    text-align: center;
+}
+
+header {
+    display: flow-root; /* удерживает [Режим модератора] внутри шапки, чтобы он не сдвигал контент ниже */
+}
+
+header nav.top-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 8px 16px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #515151;
+    font-size: 16px;
+}
+
+.nav-left {
+    grid-column: 1;
+    justify-self: start;
+}
+
+.nav-center {
+    grid-column: 2;
+    justify-self: center;
+    white-space: nowrap;
+}
+
+.nav-right {
+    grid-column: 3;
+    justify-self: end;
+    white-space: nowrap;
+}
+
+.boards-box {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.boards-box h3 {
+    margin-top: 0;
+}
+
+.board-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #515151;
+}
+
+.board-center {
+    grid-column: 2;
+    justify-self: center;
+    white-space: nowrap;
+}
+
+.board-actions {
+    grid-column: 3;
+    justify-self: end;
+    white-space: nowrap;
+}
+
+footer p {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+}
