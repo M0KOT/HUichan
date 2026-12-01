@@ -48,7 +48,7 @@ HUichan/
    ```cmd
    # Windows:
    python -m venv .venv
-   .venv\Scripts\activate
+   .venv\Scripts\activate.bat
    ```
    ```bash
    # Linux:
