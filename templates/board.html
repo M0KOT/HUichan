@@ -10,7 +10,7 @@
         <form action="/{{ board.slug }}/create_thread" method="post" enctype="multipart/form-data">
             <div><input type="text" name="name" placeholder="Имя (Аноним) или Имя#пароль" maxlength="128"></div>
             <div><input type="text" name="head" placeholder="Тема треда" maxlength="255"></div>
-            <div><textarea name="text" rows="5" cols="50" placeholder="Текст... Поддерживается Markdown и [file:1]" required></textarea></div>
+            <div><textarea name="text" rows="5" cols="50" placeholder="Текст... " required></textarea></div>
             <div><input type="file" name="files" multiple></div>
             <div><button type="submit">Создать тред</button></div>
         </form>

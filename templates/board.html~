@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}/{{ board.slug }}/ — {{ board.name }}{% endblock %}
+
+{% block content %}
+    <h1>/{{ board.slug }}/ — {{ board.name }}</h1>
+
+    <div class="post-form">
+        <h3>Создать новый тред</h3>
+        <form action="/{{ board.slug }}/create_thread" method="post" enctype="multipart/form-data">
+            <div><input type="text" name="name" placeholder="Имя (Аноним) или Имя#пароль" maxlength="128"></div>
+            <div><input type="text" name="head" placeholder="Тема треда" maxlength="255"></div>
+            <div><textarea name="text" rows="5" cols="50" placeholder="Текст... Поддерживается Markdown и [file:1]" required></textarea></div>
+            <div><input type="file" name="files" multiple></div>
+            <div><button type="submit">Создать тред</button></div>
+        </form>
+    </div>
+
+    {% for thread in threads %}
+        <div class="thread">
+            <h3>
+                {% if thread.pinned %}{% endif %}
+                {% if thread.archived %}{% endif %}
+                {{ thread.name }}
+            </h3>
+            <a href="/{{ board.slug }}/thread/{{ thread.id }}">Ответить в тред</a>
+
+            {% if is_mod %}
+                <form action="/mod/toggle_pin/{{ thread.id }}" method="post" style="display: inline; margin-left: 10px;">
+                    <button type="submit">{{ "[Открепить]" if thread.pinned else "[Закрепить]" }}</button>
+                </form>
+                <form action="/mod/toggle_archive/{{ thread.id }}" method="post" style="display: inline;">
+                    <button type="submit">{{ "[Открыть]" if thread.archived else "[В архив]" }}</button>
+                </form>
+            {% endif %}
+
+            {% if thread.posts %}
+                {% set op = thread.posts[0] %}
+                {% set op_html, op_leftover = render_post(op) %}
+                <div class="post" id="post-{{ op.id }}">
+                    <div class="post-header">
+                        {% if op.head %}<strong>{{ op.head }}</strong>{% endif %}
+                        <b>{{ op.name }}</b> <span style="color: green;">[ОП]</span>
+                        {% if op.tripcode %}<span>{{ op.tripcode }}</span>{% endif %}
+                        <span>{{ op.create_time.strftime('%d.%m.%Y %H:%M') }}</span>
+                        <span>№{{ op.id }}</span>
+                        {% if is_mod %}
+                            <form action="/mod/delete_post/{{ op.id }}" method="post" style="display: inline; margin-left: 8px;">
+                                <button type="submit">[Удалить тред]</button>
+                            </form>
+                            <form action="/mod/ban/{{ op.id }}" method="post" style="display: inline; margin-left: 5px;">
+                                <input type="text" name="reason" placeholder="Причина" required style="width: 100px;">
+                                <input type="number" name="hours" value="24" style="width: 45px;"> ч.
+                                <label><input type="checkbox" name="is_global" value="true"> Глоб.</label>
+                                <button type="submit">[Бан]</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    <div class="post-body">
+                        {% if op_leftover %}
+                            <div class="post-attachments-right">
+                                {% for att in op_leftover %}
+                                    <div class="att-box">{{ render_att(att) | safe }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="post-text">{{ op_html }}</div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if thread.posts | length > 4 %}
+                <p><em>Пропущено постов: {{ (thread.posts | length) - 4 }}. Откройте тред, чтобы прочитать все.</em></p>
+            {% endif %}
+
+            {% for post in thread.posts[1:][-3:] %}
+                {% set html_text, leftover_atts = render_post(post) %}
+                <div class="post" id="post-{{ post.id }}" style="margin-left: 25px;">
+                    <div class="post-header">
+                        {% if post.head %}<strong>{{ post.head }}</strong>{% endif %}
+                        <b>{{ post.name }}</b>
+                        {% if post.tripcode %}<span>{{ post.tripcode }}</span>{% endif %}
+                        {% if post.is_sage %}<span style="color: brown;">[SAGE]</span>{% endif %}
+                        <span>{{ post.create_time.strftime('%d.%m.%Y %H:%M') }}</span>
+                        <span>№{{ post.id }}</span>
+                        {% if is_mod %}
+                            <form action="/mod/delete_post/{{ post.id }}" method="post" style="display: inline; margin-left: 8px;">
+                                <button type="submit">[Удалить]</button>
+                            </form>
+                            <form action="/mod/ban/{{ post.id }}" method="post" style="display: inline; margin-left: 5px;">
+                                <input type="text" name="reason" placeholder="Причина" required style="width: 100px;">
+                                <input type="number" name="hours" value="24" style="width: 45px;"> ч.
+                                <label><input type="checkbox" name="is_global" value="true"> Глоб.</label>
+                                <button type="submit">[Бан]</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    <div class="post-body">
+                        {% if leftover_atts %}
+                            <div class="post-attachments-right">
+                                {% for att in leftover_atts %}
+                                    <div class="att-box">{{ render_att(att) | safe }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="post-text">{{ html_text }}</div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <hr>
+    {% else %}
+        <p>На этой доске пока нет тредов.</p>
+    {% endfor %}
+{% endblock %}
