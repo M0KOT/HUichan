@@ -45,25 +45,28 @@ HUichan/
 ## Установка и настройка
 
 1. **Клонируйте репозиторий и создайте виртуальное окружение:**
+   Windows:
    ```cmd
-   # Windows:
    python -m venv .venv
    .venv\Scripts\activate.bat
+   
+   pip install -r requirements.txt
    ```
+   
+   GNU Linux:
    ```bash
-   # Linux:
    python -m venv .venv
    source .venv/bin/activate
 
    pip install -r requirements.txt
    ```
 
-2. **Создайте базу данных в MariaDB:**
+3. **Создайте базу данных в MariaDB:**
    ```sql
    CREATE DATABASE imageboard CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-3. **Создайте файл `config.toml` в корне проекта:**
+4. **Создайте файл `config.toml` в корне проекта:**
    ```toml
    [database]
    user = "root"                                      # ПОЛЬЗОВАТЕЛЬ БАЗЫ ДАННЫХ
