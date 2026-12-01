@@ -93,7 +93,7 @@ HUichan/
 
 ## Конфигурация веб-серверов
 
-### Вариант 1: Nginx (`/etc/nginx/sites-available/huichan`)
+### Пример конфига: Nginx (`/etc/nginx/sites-available/huichan`)
 ```nginx
 server {
     listen 80;
@@ -116,22 +116,4 @@ server {
         proxy_set_header X-Forwarded-Proto \$scheme;
     }
 }
-```
-
-### Вариант 2: Apache 2 (`/etc/apache2/sites-available/huichan.conf`)
-*(Требуются модули: `sudo a2enmod proxy proxy_http headers`)*
-```apache
-<VirtualHost *:80>
-    ServerName example.com
-
-    Alias /static /var/www/HUichan/static
-    <Directory /var/www/HUichan/static>
-        Require all granted
-    </Directory>
-    ProxyPass /static !
-
-    ProxyPreserveHost On
-    ProxyPass / http://127.0.0
-    ProxyPassReverse / http://127.0.0
-</VirtualHost>
 ```
