@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-config.toml
 static/uploads/*
 !static/uploads/.gitkeep
 static/thumbs/*
