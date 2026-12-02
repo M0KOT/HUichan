@@ -71,7 +71,7 @@ HUichan/
    ```toml
    [database]
    user = "root"                                      # ПОЛЬЗОВАТЕЛЬ БАЗЫ ДАННЫХ
-   password = ""                                      # ПАРОЛЬ ОТ БАЗЫ ДАННЫХ
+   password = "1111"                                  # ПАРОЛЬ ОТ БАЗЫ ДАННЫХ
    host = "127.0.0.1"                                 # АЙПИШНИК БАЗЫ ДАННЫХ
    port = 3306                                        # ПОРТ БАЗЫ ДАННЫХ (MYSQL / MARIADB)
    name = "imageboard"                                # ИМЯ БАЗЫ ДАННЫХ
@@ -81,6 +81,7 @@ HUichan/
    max_files_per_post = 4                             # ЛИМИТ ВЛОЖЕНИЙ НА ПОСТ
    salt = "super_secretiy_salt_for_ip_hash"           # СЕКРЕТНАЯ СОЛЬ ДЛЯ ХЕШИРОВАНИЯ IP И ТРИПКОДОВ
    mod_password = "MYpasswordISvery_STR0NG222222"     # ПАРОЛЬ ОТ МОДЕРКИ (/mod/login)
+   imageboard_name = "imageboard"                     # ИМЯ ВАШЕЙ ИМИДЖБОРДЫ
    ```
 
 ## Запуск движка

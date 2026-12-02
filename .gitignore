@@ -10,3 +10,4 @@ static/thumbs/*
 *.toml~
 *.py~
 *.html~
+*.md~
