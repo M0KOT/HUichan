@@ -7,3 +7,6 @@ static/uploads/*
 static/thumbs/*
 !static/thumbs/.gitkeep
 .DS_Store
+*.toml~
+*.py~
+*.html~

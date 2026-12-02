@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Главная — HUichan{% endblock %}
+{% block title %}Главная — {{ imageboard_name }}{% endblock %}
 
 {% block content %}
-    <h1>Добро пожаловать на HUichan</h1>
+    <h1>Добро пожаловать на {{ imageboard_name }}</h1>
 
     {% if is_mod %}
         <div class="post-form">

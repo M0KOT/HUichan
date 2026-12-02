@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Вход для модераторов — {{ imageboard_name }}{% endblock %}
+
+{% block content %}
+    <div class="post-form">
+        <h3>Панель модератора</h3>
+        <form action="/mod/login" method="post">
+            <div>
+                <input type="password" name="password" placeholder="Пароль" required>
+            </div>
+            <div>
+                <button type="submit">Войти</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}
