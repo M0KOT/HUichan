@@ -27,7 +27,8 @@ HUichan/
 ├── config.py                  # Загрузка конфигурации
 ├── db.py                      # Модели БД и асинхронные сессии
 ├── utils.py                   # Обработка файлов, парсер Markdown и трипкодов
-├── main.py                    # Точка входа, запуск FastAPI и роуты
+├── main.py                    # Точка входа, запуск FastAPI
+├── routes.py                  # Роуты
 ├── start.bat                  # Скрипт запуска под Windows
 ├── start.sh                   # Скрипт запуска под Linux
 ├── templates/                 # HTML-шаблоны Jinja2
