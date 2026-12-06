@@ -11,3 +11,5 @@ static/thumbs/*
 *.html~
 *.md~
 *.bat~
+*.bak
+*.cuda-proj
