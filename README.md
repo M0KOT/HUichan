@@ -120,7 +120,7 @@ server {
 }
 ```
 ### Пример конфига: Apache2 (`/etc/apache2/sites-available/huichan.conf`)
-```Apache2 
+```apacheconf
 <VirtualHost *:80>
     ServerAdmin admin@HUchan.chan
     DocumentRoot /var/www/HUichan
