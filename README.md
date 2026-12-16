@@ -96,7 +96,7 @@ HUichan/
 ## Конфигурация веб-серверов
 
 ### Пример конфига: Nginx (`/etc/nginx/sites-available/huichan`)
-```nginx
+```Nginx
 server {
     listen 80;
     server_name example.com;
@@ -118,4 +118,21 @@ server {
         proxy_set_header X-Forwarded-Proto \$scheme;
     }
 }
+```
+### Пример конфига: Apache2 (`/etc/apache2/sites-available/huichan.conf`)
+```Apache2 
+<VirtualHost *:80>
+    ServerAdmin admin@HUchan.chan
+    DocumentRoot /var/www/HUichan
+    ServerName HUchan.chan
+
+    <Directory /var/www/HUichan/>
+        Options FollowSymlinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/HUichan_error.log
+    CustomLog ${APACHE_LOG_DIR}/HUichan_access.log combined
+</VirtualHost>
 ```
