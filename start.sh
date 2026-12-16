@@ -10,6 +10,7 @@ if [ ! -d ".venv" ]; then
     .venv/bin/pip install -r requirements.txt
 fi
 
+PORT=$(.venv/bin/python3 -c 'import tomllib; print(tomllib.load(open("config.toml", "rb"))["board"].get("port", 5566))')
 
-echo "[INFO] Starting HUichan on http://127.0.0.1:8000 ..."
-exec .venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips="127.0.0.1"
+echo "[INFO] Starting HUichan on http://127.0.0.1:$PORT ..."
+exec .venv/bin/uvicorn main:app --host 127.0.0.1 --port "$PORT" --workers 2 --proxy-headers --forwarded-allow-ips="127.0.0.1"

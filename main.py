@@ -6,6 +6,9 @@ from fastapi.staticfiles import StaticFiles
 from db import close_db, init_db
 from routes import router
 
+from config import board_cfg
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
@@ -20,4 +23,4 @@ app.include_router(router)
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("main:app", host="127.0.0.1", port=board_cfg["port"], reload=True)

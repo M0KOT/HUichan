@@ -22,6 +22,7 @@ def get_config(config_path: Path) -> dict:
             salt = "super_secretiy_salt_for_ip_hash"           # СЕКРЕТНАЯ СОЛЬ ДЛЯ ХЕШИРОВАНИЯ IP И ТРИПКОДОВ
             mod_password = "MYpasswordISvery_STR0NG222222"     # ПАРОЛЬ ОТ МОДЕРКИ (/mod/login)
             imageboard_name = "imageboard"                     # ИМЯ ВАШЕЙ ИМИДЖБОРДЫ
+            port = 8080
         """)
         
         config_path.write_text(default_toml, encoding="utf-8")
