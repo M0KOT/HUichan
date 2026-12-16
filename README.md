@@ -20,7 +20,7 @@
 ```text
 HUichan/
 ├── .gitignore                 # Исключения для Git (секреты, .venv, загрузки)
-├── LICENSE                    # Файл лицензии (MIT)
+├── LICENSE                    # Файл лицензии (Apache 2.0)
 ├── README.md                  # Документация и инструкция по установке
 ├── requirements.txt           # Список зависимостей Python
 ├── config.toml                # Реальные настройки и пароли
@@ -36,11 +36,11 @@ HUichan/
 │   ├── index.html
 │   ├── board.html
 │   ├── thread.html
-│   └── bans.html
-└── static/                    # Статические файлы
+│   ╰── bans.html
+╰── static/                    # Статические файлы
     ├── style.css
     ├── uploads/               # Оригиналы загруженных файлов
-    └── thumbs/                # Сгенерированные миниатюры
+    ╰── thumbs/                # Сгенерированные миниатюры
 ```
 
 ## Установка и настройка
@@ -48,7 +48,7 @@ HUichan/
 1. **Клонируйте репозиторий и создайте виртуальное окружение:**
    
    Windows:
-   ```cmd
+   ```bat
    python -m venv .venv
    .venv\Scripts\activate.bat
    
@@ -83,6 +83,7 @@ HUichan/
    salt = "super_secretiy_salt_for_ip_hash"           # СЕКРЕТНАЯ СОЛЬ ДЛЯ ХЕШИРОВАНИЯ IP И ТРИПКОДОВ
    mod_password = "MYpasswordISvery_STR0NG222222"     # ПАРОЛЬ ОТ МОДЕРКИ (/mod/login)
    imageboard_name = "imageboard"                     # ИМЯ ВАШЕЙ ИМИДЖБОРДЫ
+   port = 8000
    ```
 
 ## Запуск движка
@@ -123,16 +124,9 @@ server {
 ```apacheconf
 <VirtualHost *:80>
     ServerAdmin admin@HUchan.chan
-    DocumentRoot /var/www/HUichan
     ServerName HUchan.chan
-
-    <Directory /var/www/HUichan/>
-        Options FollowSymlinks
-        AllowOverride All
-        Require all granted
-    </Directory>
-
-    ErrorLog ${APACHE_LOG_DIR}/HUichan_error.log
-    CustomLog ${APACHE_LOG_DIR}/HUichan_access.log combined
+    ProxyPreserveHost On
+    ProxyPass / http://127.0.0.1:8000/
+    ProxyPassReverse / http://127.0.0.1:8000/
 </VirtualHost>
 ```
